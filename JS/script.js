@@ -3,68 +3,81 @@ let valor = [];
 let quantidade = [];
 let total = [];
 let adicional = [];
- 
-function cadastras() {
-    let desconto = document.getElementById("descricao").value;
-    let valor = Number(document.getElementById("valor").value);
-    let quantidade = Number(document.getElementById("quantidade").value);
 
-    if (desconto == ""|| valor <= 0 || quantidade <= 0) {
-        alert("Preencha todos os campos corretamente.");
-        return;
-    }
+function cadastrar() {
 
-    descricao.push(desconto);
-    valor.push(valor);
-    quantidade.push(quantidade);
+let desc = document.getElementById("descricao").value;
+let val = Number(document.getElementById("valor").value);
+let qtd = Number(document.getElementById("quantidade").value);
 
-    total.push(valor * quantidade);
+if (desc == "" || val <= 0 || qtd <= 0) {
+alert("Preencha todos os campos.");
+return;
+}
 
-    if (total[total.length - 1] <= 3000) {
-        adicional.push("isento"); 
-    
-    } else if (total[total.length - 1] <= 8000) {
-        adicional.push ((total[total.length - 1] * 0.05).toFixed(2));
-    } else if (total[total.length - 1] <= 12000) {
-        adicional.push((total[total.length - 1] * 0.10).toFixed(2));
-    }  else if (total[total.length - 1] <= 20000) {
+descricao.push(desc);
+valor.push(val);
+quantidade.push(qtd);
 
-        adicional.push((total[total.length - 1] * 0.15).toFixed(2));
-        
-        } else {
-        
-        adicional.push((total[total.length - 1] * 0.20).toFixed(2));
-        
-        }
+let resultado = val * qtd;
 
-        mostrar();
+total.push(resultado);
 
-        document.getElementById("descricao").value = "";
-        document.getElementById("valor").value = "";
-        document.getElementById("quantidade").value = "";
-        
+if (resultado <= 3000) {
+
+adicional.push("Isento");
+
+} else if (resultado <= 8000) {
+
+adicional.push((resultado * 0.05).toFixed(2));
+
+} else if (resultado <= 12000) {
+
+adicional.push((resultado * 0.10).toFixed(2));
+
+} else if (resultado <= 20000) {
+
+adicional.push((resultado * 0.15).toFixed(2));
+
+} else {
+
+adicional.push((resultado * 0.20).toFixed(2));
+
+}
+
+mostrar();
+
+document.getElementById("descricao").value = "";
+document.getElementById("valor").value = "";
+document.getElementById("quantidade").value = "";
+
 }
 
 function mostrar() {
-    let tabela = document.getElementById("tabela");
 
-tabela.innerHTML =
-"<tr>" +
-"<td>Descrição</td>" +
-"<td>Valor Unitário</td>" +
-"<td>Quantidade</td>" +
-"<td>Valor Total</td>" +
-"<td>Valor Adicional</td>" +
-"</tr>";
+let tabela = document.getElementById("tabela");
+
+tabela.innerHTML = "";
+
+tabela.innerHTML += "<tr>";
+tabela.innerHTML += "<td>Descrição</td>";
+tabela.innerHTML += "<td>Valor Unitário</td>";
+tabela.innerHTML += "<td>Quantidade</td>";
+tabela.innerHTML += "<td>Valor Total</td>";
+tabela.innerHTML += "<td>Valor Adicional</td>";
+tabela.innerHTML += "</tr>";
 
 for (let i = 0; i < descricao.length; i++) {
 
-tabela.innerHTML +=
-"<tr>" +
-"<td>" + descricao[i] + "</td>" +
-"<td>R$ " + valor[i].toFixed(2) + "</td>" +
-"<td>" + quantidade[i] + "</td>" +
-"<td>R$ " + total[i].toFixed(2) + "</td>";
+tabela.innerHTML += "<tr>";
+
+tabela.innerHTML += "<td>" + descricao[i] + "</td>";
+
+tabela.innerHTML += "<td>R$ " + valor[i].toFixed(2) + "</td>";
+
+tabela.innerHTML += "<td>" + quantidade[i] + "</td>";
+
+tabela.innerHTML += "<td>R$ " + total[i].toFixed(2) + "</td>";
 
 if (adicional[i] == "Isento") {
 
@@ -79,6 +92,5 @@ tabela.innerHTML += "<td>R$ " + adicional[i] + "</td>";
 tabela.innerHTML += "</tr>";
 
 }
-
 
 }
